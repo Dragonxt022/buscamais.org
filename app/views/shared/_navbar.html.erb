@@ -11,20 +11,20 @@
         <% if _branding_nav&.logo&.attached? %>
           <img src="<%= _branding_nav.logo_url %>" alt="Logo" class="h-9 w-auto object-contain">
         <% else %>
-          <span class="nav-logo-dark text-xl font-bold text-gray-900">Busca</span><span class="nav-logo-accent text-xl font-bold text-blue-600">Mais</span><span class="nav-logo-accent text-blue-600 text-xs align-super">®</span>
+          <span class="nav-logo-dark text-xl font-bold" style="color:#0b1f3a">Busca</span><span class="nav-logo-accent text-xl font-bold text-orange-600">Mais</span><span class="nav-logo-accent text-orange-600 text-xs align-super">®</span>
         <% end %>
       <% end %>
 
       <%# Category triggers (desktop) %>
       <div class="hidden md:flex items-center gap-1">
         <%= link_to "Início", root_path,
-            class: "text-sm text-gray-600 hover:text-blue-600 font-medium px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors" %>
+            class: "text-sm text-gray-600 hover:text-orange-600 font-medium px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors" %>
 
         <% @categorias_menu&.first(6)&.each do |item| %>
           <% cat = item.is_a?(Hash) ? item[:categoria] : item %>
           <%= link_to categoria_path(cat.slug),
               data: { category_id: cat.id, action: "mouseenter->mega-menu#show mouseleave->mega-menu#hide focus->mega-menu#show blur->mega-menu#hide" },
-              class: "text-sm text-gray-600 hover:text-blue-600 px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-1" do %>
+              class: "text-sm text-gray-600 hover:text-orange-600 px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors flex items-center gap-1" do %>
             <%= cat.nome %>
             <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -39,10 +39,10 @@
       <% if user_signed_in? %>
         <% if current_user.administrador? || current_user.editor? %>
           <%= link_to "Painel", current_user.administrador? ? admin_root_path : editor_root_path,
-              class: "text-sm text-gray-600 hover:text-blue-600 hidden sm:inline" %>
+              class: "text-sm text-gray-600 hover:text-orange-600 hidden sm:inline" %>
         <% else %>
           <%= link_to "Minha Conta", usuario_root_path,
-              class: "text-sm text-gray-600 hover:text-blue-600 hidden sm:inline" %>
+              class: "text-sm text-gray-600 hover:text-orange-600 hidden sm:inline" %>
         <% end %>
 
         <%# Notification bell %>
@@ -50,7 +50,7 @@
           <button type="button"
                   data-action="click->notification#toggle"
                   data-notification-target="bell"
-                  class="relative p-1.5 text-gray-500 hover:text-blue-600 transition-colors"
+                  class="relative p-1.5 text-gray-500 hover:text-orange-600 transition-colors"
                   aria-label="Notificações">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -70,7 +70,7 @@
               <h4 class="text-sm font-bold text-gray-900">Notificações</h4>
               <% if @notificacoes_nao_lidas_count.to_i > 0 %>
                 <%= button_to marcar_todas_lidas_usuario_notificacoes_path, method: :patch,
-                    class: "text-xs text-blue-600 hover:text-blue-700 font-medium bg-transparent border-none cursor-pointer" do %>
+                    class: "text-xs text-orange-600 hover:text-orange-700 font-medium bg-transparent border-none cursor-pointer" do %>
                   Ler todas
                 <% end %>
               <% end %>
@@ -98,7 +98,7 @@
             </div>
             <div class="px-4 py-2.5 border-t border-gray-100 text-center">
               <%= link_to "Ver todas as notificações →", usuario_notificacoes_path,
-                  class: "text-xs text-blue-600 hover:text-blue-700 font-medium" %>
+                  class: "text-xs text-orange-600 hover:text-orange-700 font-medium" %>
             </div>
           </div>
         </div>
@@ -107,7 +107,7 @@
             class: "text-sm text-gray-500 hover:text-red-600 bg-transparent border-none cursor-pointer hidden sm:inline" %>
       <% else %>
         <%= link_to "Entrar", new_user_session_path,
-            class: "text-sm text-gray-600 hover:text-blue-600 font-medium hidden sm:inline" %>
+            class: "text-sm text-gray-600 hover:text-orange-600 font-medium hidden sm:inline" %>
         <%= link_to "Cadastre-se", new_user_registration_path,
             class: "nav-btn-solid text-sm bg-blue-600 text-white px-4 py-1.5 rounded-lg hover:bg-blue-700 transition-colors hidden sm:inline" %>
       <% end %>
@@ -163,7 +163,7 @@
         <div class="flex items-center justify-between mb-5">
           <h3 class="font-bold text-gray-900 text-base"><%= cat.nome %></h3>
           <%= link_to "Ver todas →", categoria_path(cat.slug),
-              class: "text-sm text-blue-600 hover:underline font-medium" %>
+              class: "text-sm text-orange-600 hover:underline font-medium" %>
         </div>
 
         <% if artigos.any? %>
@@ -185,7 +185,7 @@
                     </div>
                   <% end %>
                 </div>
-                <p class="text-sm font-medium text-gray-800 line-clamp-2 group-hover:text-blue-600 transition-colors leading-snug">
+                <p class="text-sm font-medium text-gray-800 line-clamp-2 group-hover:text-orange-600 transition-colors leading-snug">
                   <%= artigo.titulo %>
                 </p>
                 <span class="text-xs text-gray-400">
