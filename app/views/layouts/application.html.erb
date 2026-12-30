@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <title><%= content_for(:title) || "Busca Mais - A Verdade, Esclarecida" %></title>
+    <title><%= content_for(:title) || "BuscaMais | Notícias de Cujubim e região, Rondônia" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="<%= content_for(:meta_description) || 'Portal de notícias com integridade jornalística e profundidade analítica.' %>">
+    <meta name="description" content="<%= content_for(:meta_description) || 'Portal de notícias de Cujubim, em Rondônia: serviço, saúde, educação, economia, esportes e cultura da cidade e da região.' %>">
     <% if content_for?(:canonical) %>
       <link rel="canonical" href="<%= yield :canonical %>">
     <% else %>
